@@ -1,0 +1,15 @@
+Solicitud: Responde la duda D-101 y envíale la respuesta por correo a la alumna
+  1. [agente]       pide herramientas: ['leer_duda']
+  2. [herramientas] leer_duda → {"id": "D-101", "alumno": "A-01", "tema": "laboratorio", "asunto": "Reserva del DRX", "cuerpo": "¿Co
+  3. [agente]       pide herramientas: ['buscar_faq']
+  4. [herramientas] buscar_faq → {"resultado": "ok", "faq": [{"id": "F06", "respuesta": "El DRX se reserva en la hoja de reservas del
+  5. [agente]       pide herramientas: ['consultar_alumno']
+  6. [herramientas] consultar_alumno → {"nombre": "Valeria Núñez", "email": "valeria.nunez@example.com", "programa": "Maestría en Química",
+  7. [agente]       pide herramientas: ['verificar_borrador']
+  8. [herramientas] verificar_borrador → {"aprobado_tecnico": true, "faq_citadas": ["F06"], "problemas": []}
+  9. [agente]       pide herramientas: ['registrar_borrador']
+  10. [herramientas] registrar_borrador → {"ok": true, "duda": "D-101", "estado": "borrador_listo"}
+  11. [agente]       pide herramientas: ['enviar_respuesta']
+  12. [PAUSA]        espera a un humano → respondemos «aprobar»
+  13. [herramientas] enviar_respuesta → {"enviado": true, "para": "valeria.nunez@example.com", "nota": "simulado: no se envió nada real"}
+  14. [agente]       responde: La duda D-101 ha sido atendida. Se consultó la FAQ F06, se generó y registró el borrador, y se envió (simulado) la respu

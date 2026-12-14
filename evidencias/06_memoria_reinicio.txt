@@ -1,0 +1,15 @@
+── PROCESO 1 ──
+👤 Tú: Me llamo Marta. Recuerda que prefiero respuestas cortas.
+🔧 Herramienta llamada: recordar_dato_del_usuario({"clave": "preferencia_respuesta", "valor": "corta"})
+   ↳ {"guardado": "preferencia_respuesta"}
+🤖 Agente: Hola Marta. Anotado: respuestas cortas. ¿En qué puedo ayudarte hoy?
+
+   (se destruye el agente y se cierran las conexiones: simula un reinicio)
+
+── PROCESO 2 (nada en RAM: todo viene del archivo) ──
+Corto plazo → mensajes recuperados del checkpointer: 4
+Largo plazo → datos recuperados del store: {'preferencia_respuesta': 'corta'}
+👤 Tú: ¿Cómo me llamo y qué formato de respuesta prefiero?
+🔧 Herramienta llamada: consultar_datos_del_usuario({})
+   ↳ {"preferencia_respuesta": "corta"}
+🤖 Agente: Soy Marta y prefiero respuestas cortas.

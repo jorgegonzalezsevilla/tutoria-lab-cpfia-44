@@ -1,0 +1,15 @@
+── Configuración del cliente MCP (captura obligatoria) ──
+{
+  "documentacion": {
+    "transport": "streamable_http",
+    "url": "https://learn.microsoft.com/api/mcp"
+  }
+}
+
+── Lo que el servidor publica (descubrimiento) ──
+  microsoft_docs_search                    {'query': ['string', 'null']}  Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This
+  microsoft_docs_fetch                     {'url': 'string'}  Fetch and convert a Microsoft Learn documentation webpage to markdown format. This tool retrieves the latest complete co
+  microsoft_code_sample_search             {'query': 'string', 'language': ['string', 'null']}  Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code sampl
+
+Tu agente usa: «microsoft_docs_search»
+📝 Guardado para tu reporte: reporte/3_mcp.txt

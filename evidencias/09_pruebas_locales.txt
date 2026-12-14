@@ -1,0 +1,10 @@
+test_aprobacion_envio_simulado (test_controles.Controles.test_aprobacion_envio_simulado) ... ok
+test_consulta_normal (test_controles.Controles.test_consulta_normal) ... ok
+test_consulta_vacia (test_controles.Controles.test_consulta_vacia) ... ok
+test_limite_de_longitud (test_controles.Controles.test_limite_de_longitud) ... ok
+test_mascara_datos_ficticios (test_controles.Controles.test_mascara_datos_ficticios) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

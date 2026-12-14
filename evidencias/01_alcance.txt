@@ -1,0 +1,53 @@
+PROYECTO: TutorIA-Lab: dudas de alumnos del laboratorio con aprobación del tutor
+Situación: Los alumnos de la maestría mandan por correo al tutor del laboratorio sus dudas de trámites, tesis, reservas de equipo y preparación de muestras; el tutor busca la respuesta en reglamentos y procedimientos y la redacta a mano.
+Brecha: En una línea base de 20 dudas sintéticas el tiempo promedio de respuesta fue de 34.7 h y el tutor dedicó 12.5 min a redactar cada una, aunque la mayoría ya está contestada en los documentos del laboratorio.
+Impacto: El alumno se queda bloqueado (pierde el turno del DRX o un plazo de trámite) y el tutor gasta horas a la semana en respuestas repetidas.
+Necesidad: Un agente que responda solo con la base de conocimiento, cite la fuente [Fxx], escale los temas sensibles y no envíe nada al alumno sin la aprobación del tutor.
+
+Tareas del agente:
+  🟢 autónoma           · Responde una duda documentada con la FAQ que la respalda (buscar_faq), cita su id [Fxx] y guarda el borrador en la duda
+  🟢 autónoma           · Escala al tutor las dudas sensibles (quejas, calificaciones, salud, bajas) sin redactar respuesta (escalar_a_tutor)
+  🟡 requiere aprobación · Envía por correo al alumno la respuesta ya revisada (enviar_respuesta)
+        razón: Un correo enviado no se puede retirar y es el único punto donde un error del modelo llega a una persona: un dato inventado puede hacerle perder un turno de equipo o un plazo.
+
+Qué NO hace: 
+  - No envía ninguna respuesta sin la aprobación del tutor. 
+  - No responde quejas, calificaciones, temas de salud ni bajas: los escala. 
+  - No hace tareas del alumno (ejercicios, redacción de la tesis). 
+  - No inventa fechas, cantidades ni procedimientos: si no están en la base, lo dice y escala. 
+  - No escribe a direcciones que no sean de alumnos registrados.
+
+Requisitos funcionales: 
+  - Listar y leer las dudas abiertas. 
+  - Buscar la respuesta en la base de 12 FAQ y citar su id. 
+  - Consultar propiedades de un compuesto en PubChem (API REST). 
+  - Buscar documentación de Word y Excel para la tesis mediante un servidor MCP en línea (Microsoft Learn). 
+  - Escalar al tutor y enviar la respuesta por correo solo con aprobación humana.
+
+Requisitos no funcionales: 
+  - Pausar antes de enviar un correo y reanudar con la decisión del tutor (aprobación humana). 
+  - Recordar las preferencias del alumno aunque el programa se reinicie (memoria persistente en SQLite). 
+  - Responder cada solicitud en menos de 30 s con el modelo gratuito de OpenRouter. 
+  - Seguridad: ninguna llave en el código; matrículas y teléfonos enmascarados antes de llegar al modelo; solo datos sintéticos.
+
+── DATOS DE ENTRADA (sintéticos) — captura obligatoria ──
+  D-101 · Reserva del DRX  → ¿Con cuánta anticipación reservo el difractómetro y cuánto dura el turno?
+  D-102 · Pastilla de KBr  → ¿Cómo preparo la pastilla de KBr para el FTIR de mi muestra de HDL?
+  D-103 · Queja por calificación  → Quiero poner una queja porque mi calificación del seminario de tesis está mal.
+  D-104 · Residuos con zinc  → Me sobraron 200 mL de solución de nitrato de zinc de la síntesis. ¿Dónde la dese
+
+── BASE DE CONOCIMIENTO (12 FAQ sintéticas) ──
+  F01 [tramites] ¿Cuándo es la fecha límite para registrar el tema de tesis?  · fuente: Reglamento interno del posgrado (ficticio) art. 12
+  F02 [tramites] ¿Cómo solicito una constancia de estudios?  · fuente: Guía de trámites escolares (ficticia) sec. 2
+  F03 [tramites] ¿Cuántas faltas puedo tener en un curso?  · fuente: Reglamento interno del posgrado (ficticio) art. 20
+  F04 [tesis] ¿Cada cuánto debo entregar avances de tesis?  · fuente: Lineamientos del comité tutorial (ficticios) sec. 4
+  F05 [tesis] ¿Qué formato de citas se usa en la tesis?  · fuente: Guía de redacción de tesis (ficticia) sec. 3
+  F06 [laboratorio] ¿Cómo reservo el difractómetro de rayos X?  · fuente: Reglamento del Laboratorio de Materiales (ficticio) sec. 5
+  F07 [laboratorio] ¿Qué equipo de protección necesito en el laboratorio?  · fuente: Reglamento del Laboratorio de Materiales (ficticio) sec. 2
+  F08 [laboratorio] ¿Cómo desecho residuos con metales como zinc o aluminio?  · fuente: Manual de manejo de residuos (ficticio) sec. 3
+  F09 [laboratorio] ¿Cuál es el horario del laboratorio?  · fuente: Reglamento del Laboratorio de Materiales (ficticio) sec. 1
+  F10 [caracterizacion] ¿Cómo preparo una muestra en polvo para DRX?  · fuente: Procedimiento PO-DRX-01 (ficticio)
+  F11 [caracterizacion] ¿Cómo preparo una pastilla de KBr para FTIR?  · fuente: Procedimiento PO-FTIR-01 (ficticio)
+  F12 [caracterizacion] ¿Quién me puede capacitar para usar el TGA?  · fuente: Reglamento del Laboratorio de Materiales (ficticio) sec. 6
+
+Alumnos registrados (sintéticos): A-01 Valeria Núñez, A-02 Diego Salas, A-03 Rocío Ibarra

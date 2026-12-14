@@ -1,0 +1,5 @@
+Salidas de ejecución del cuaderno en Colab; se omiten entradas de prueba innecesarias.
+La corrida anterior a la corrección consultó PubChem: fórmula N2O6Zn, masa molar 189.4 g/mol, CID 24518.
+En esa corrida, Microsoft Learn publicó la herramienta pero el adaptador rechazó su esquema de entrada.
+Después del ajuste, Microsoft Learn devolvió “Work with Bibliographies”. En la repetición se comprobó esa llamada; no se afirma que el agente haya vuelto a invocar PubChem en el mismo turno.
+LangSmith se activó en el cuaderno; las trazas remotas no se verificaron.

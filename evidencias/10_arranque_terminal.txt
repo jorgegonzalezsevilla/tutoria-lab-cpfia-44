@@ -1,0 +1,2 @@
+Tu nombre de usuario (para la memoria de largo plazo) [demo]: Escribe tu solicitud. «salir» termina.
+Tú: 

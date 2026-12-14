@@ -1,0 +1,16 @@
+📝 Guardado para tu reporte: reporte/3_herramientas.md
+herramienta                tipo      nivel  para qué sirve
+listar_dudas_abiertas      librería  1      Lista las dudas abiertas de los alumnos (id, asunto, tema y alumno). Ú
+leer_duda                  librería  1      Lee el texto completo de UNA duda por su id (por ejemplo D-101). Inclu
+consultar_alumno           librería  1      Consulta la ficha de un alumno por su id (por ejemplo A-01): nombre, c
+registrar_borrador         librería  2      Guarda en la duda el borrador de respuesta (no lo envía). El borrador 
+escalar_a_tutor            librería  2      Pasa una duda al tutor humano sin responderla. Úsala para temas sensib
+enviar_respuesta           librería  3      Envía por correo la respuesta al alumno (en este laboratorio es SIMULA
+buscar_faq                 propia    1      Busca en la base de conocimiento del laboratorio (12 preguntas frecuen
+verificar_borrador         propia    1      Revisa un borrador ANTES de registrarlo o enviarlo: comprueba que cite
+consultar_compuesto        API       1      Consulta en PubChem (base pública de compuestos químicos) la fórmula, 
+buscar_documentacion       MCP       1      Busca en la documentación oficial de Microsoft (Word, Excel) mediante 
+📝 Guardado para tu reporte: reporte/3_herramientas.md
+
+10 herramientas · propias: ['buscar_faq', 'verificar_borrador']
+Servicios externos declarados: [('PubChem PUG REST (API JSON)', 'API'), ('Documentación de Microsoft Learn (servidor MCP)', 'MCP')]
